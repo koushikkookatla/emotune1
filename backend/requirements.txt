@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+onnxruntime
+xgboost
+numpy
+opencv-python-headless
+supabase
+pydantic

@@ -1,0 +1,454 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   EMOTUNE — GLOBAL DESIGN SYSTEM
+   Deep Space Dark + Neon Glow + Glassmorphism
+   ============================================================ */
+
+@layer base {
+  :root {
+    --cyan: #00f0ff;
+    --cyan-dim: rgba(0, 240, 255, 0.15);
+    --cyan-glow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.15);
+    --purple: #b026ff;
+    --purple-dim: rgba(176, 38, 255, 0.15);
+    --purple-glow: 0 0 20px rgba(176, 38, 255, 0.5), 0 0 60px rgba(176, 38, 255, 0.15);
+    --amber: #ffaa00;
+    --bg: #0d0d0f;
+    --bg-surface: rgba(255, 255, 255, 0.032);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-bright: rgba(255, 255, 255, 0.18);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #0d0d0f;
+    color: #fff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* GLOBAL GRID OVERLAY — exactly as in designs */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--r, 0deg));
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes float-subtle {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes breathing-glow-cyan {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2), inset 0 0 8px rgba(0, 240, 255, 0.05);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), inset 0 0 20px rgba(0, 240, 255, 0.15);
+  }
+}
+
+@keyframes breathing-glow-purple {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(176, 38, 255, 0.2), inset 0 0 8px rgba(176, 38, 255, 0.05);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(176, 38, 255, 0.5), inset 0 0 20px rgba(176, 38, 255, 0.15);
+  }
+}
+
+@keyframes neon-pulse-text {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+  }
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-80px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    top: -10%;
+  }
+
+  100% {
+    top: 110%;
+  }
+}
+
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes active-ping {
+
+  75%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+@layer components {
+
+  /* ---- GLASS PANELS ---- */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-panel-dark {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* ---- NEON BORDERS ---- */
+  .neon-border-cyan {
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 12px rgba(0, 240, 255, 0.04);
+    animation: breathing-glow-cyan 4s ease-in-out infinite;
+  }
+
+  .neon-border-purple {
+    border: 1px solid rgba(176, 38, 255, 0.35);
+    box-shadow: 0 0 15px rgba(176, 38, 255, 0.2), inset 0 0 12px rgba(176, 38, 255, 0.04);
+    animation: breathing-glow-purple 4s ease-in-out infinite;
+  }
+
+  .neon-border-none {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* ---- NEON TEXT ---- */
+  .neon-text-cyan {
+    color: #00f0ff;
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  }
+
+  .neon-text-purple {
+    color: #b026ff;
+    text-shadow: 0 0 12px rgba(176, 38, 255, 0.7);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .animate-float-subtle {
+    animation: float-subtle 4s ease-in-out infinite;
+  }
+
+  .animate-vinyl-spin {
+    animation: vinyl-spin 4s linear infinite;
+  }
+
+  /* ---- SIDEBAR TEXT (vertical rotated labels) ---- */
+  .sidebar-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    letter-spacing: 0.25em;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.18);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ---- STAR SPARKLE ---- */
+  .sparkle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    fill: rgba(255, 255, 255, 0.3);
+  }
+
+  /* ---- TRACK LIST ITEM HOVER ---- */
+  .track-item {
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .track-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateX(6px);
+  }
+
+  .track-item.active {
+    border-color: rgba(0, 240, 255, 0.35);
+    background: rgba(0, 240, 255, 0.05);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+  }
+
+  /* ---- SEARCH INPUT ---- */
+  .search-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s;
+  }
+
+  .search-input:focus {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.25);
+    outline: none;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  /* ---- CATEGORY CARD ---- */
+  .category-card {
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .category-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ---- VINYL DISC ---- */
+  .vinyl-disc {
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #2a2a2a 0%, #111111 40%, #0a0a0a 100%);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.04), 0 0 50px rgba(0, 0, 0, 0.9);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vinyl-disc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(circle at center, transparent 0, transparent 6px, rgba(255, 255, 255, 0.025) 6.5px, transparent 7px);
+    border-radius: 50%;
+  }
+
+  /* ---- AURORA BACKGROUND ---- */
+  .aurora-bg {
+    background: linear-gradient(270deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd, #00d2d3);
+    background-size: 400% 400%;
+    animation: aurora-shift 12s ease infinite;
+  }
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+
+  50% {
+    top: 100%;
+    opacity: 0.7;
+  }
+
+  100% {
+    top: 0%;
+    opacity: 1;
+  }
+}
+
+@keyframes active-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  70% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
